@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>Infinity Football</title>
+<style>
+:root{--bg:#080b12;--card:#111722;--line:#283344;--text:#f7f8fb;--muted:#9ba6b7;--red:#ff5b50;--green:#42d483}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#293144,#080b12 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:620px;margin:auto;padding:14px 15px 35px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px}.logo{font-weight:950;font-size:20px;display:flex;gap:9px;align-items:center}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff4545,#ff906e);display:grid;place-items:center}.profile,.back,.secondary{background:#111722;color:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 12px}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:12px}.hero{background:linear-gradient(145deg,#171b23,#2a1717)}.eyebrow{font-size:11px;letter-spacing:2.5px;color:#ff9c88;font-weight:900}.hero h1{font-size:48px;line-height:.9;margin:16px 0;letter-spacing:-2px}.hero h1 span{color:var(--red)}.hero p{color:#d3d8e0;line-height:1.5}.primary{border:0;background:linear-gradient(135deg,#ff5b50,#ff896d);color:#180909;font-weight:900;border-radius:14px;padding:14px 18px;cursor:pointer;width:100%}
+h2{margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;min-height:90px;cursor:pointer}.tile strong{display:block;font-size:16px}.tile small{display:block;color:var(--muted);margin-top:6px}.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #202938}.row:last-child{border:0}.muted{color:var(--muted)}.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#242c39;color:#ffad9a;font-size:11px;font-weight:900;text-transform:uppercase}.bar{height:7px;background:#202937;border-radius:99px;overflow:hidden;margin:12px 0 18px}.fill{height:100%;background:linear-gradient(90deg,#ff514d,#ff9b6b);width:0}.question{font-size:24px;line-height:1.2;font-weight:900;margin:18px 0}.answers{display:grid;gap:9px}.ans{background:#151d29;border:1px solid #2b3748;color:#fff;border-radius:14px;padding:14px;text-align:left;cursor:pointer}.ans.correct{background:#123b28;border-color:var(--green)}.ans.wrong{background:#3d181c;border-color:#ff6262}.explain{margin-top:12px;color:#bdc6d3;line-height:1.45;font-size:13px}.score{text-align:center;font-size:58px;font-weight:950;color:#ff7863}.center{text-align:center}.clubgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.clubbtn{background:#101620;color:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:end center;padding:12px;z-index:4}.sheet{width:min(620px,100%);background:#111722;border:1px solid var(--line);border-radius:22px;padding:18px;max-height:80vh;overflow:auto}
+</style>
+</head>
+<body><div class="app">
+<header><div class="logo"><div class="mark">∞</div>INFINITY FOOTBALL</div><button class="profile" onclick="clubs()">My Club</button></header>
+
+<main id="home">
+<div class="hero"><div class="eyebrow">THE FOOTBALL QUIZ FOR EVERYONE</div><h1>INFINITY<br><span>FOOTBALL.</span></h1><p>From iconic goals to obscure starting XIs. Your club, your era and your level.</p><button class="primary" onclick="start('quick')">Play Quick Quiz →</button></div>
+<section class="card"><h2>Pick your mode</h2><div class="grid">
+<button class="tile" onclick="start('quick')">⚡ <strong>Quick Quiz</strong><small>10 mixed questions</small></button>
+<button class="tile" onclick="start('pub')">🍺 <strong>Pub Quiz</strong><small>20 questions</small></button>
+<button class="tile" onclick="start('club')">🏟️ <strong>My Club</strong><small>Your team's questions</small></button>
+<button class="tile" onclick="start('xi')">👕 <strong>Name the XI</strong><small>Starting XI knowledge</small></button>
+<button class="tile" onclick="start('scorers')">⚽ <strong>Who Scored?</strong><small>Fixtures & goals</small></button>
+<button class="tile" onclick="start('history')">📚 <strong>Football History</strong><small>Decades & competitions</small></button>
+<button class="tile" onclick="start('connections')">🔗 <strong>Connections</strong><small>Players & careers</small></button>
+<button class="tile" onclick="alert('Live current-season football is the next major build.')">📅 <strong>This Season</strong><small>Live data next</small></button>
+</div></section>
+<section class="card"><h2>Difficulty</h2><div class="row"><span>🟢 Beginner</span><b>Everyone</b></div><div class="row"><span>🔵 Football Fan</span><b>Regular fans</b></div><div class="row"><span>🟠 Expert</span><b>Proper quiz</b></div><div class="row"><span>🔴 Football Anorak</span><b>Obscure stuff</b></div></section>
+<section class="card"><h2>Club Championship</h2><div class="row"><span>🔴 Liverpool</span><b>12,840 pts</b></div><div class="row"><span>🔵 Man City</span><b>12,210 pts</b></div><div class="row"><span>🔴 Arsenal</span><b>11,940 pts</b></div><div class="row"><span>🔴 Man United</span><b>11,620 pts</b></div><p class="muted">Your scores will eventually add points to your chosen club.</p></section>
+</main>
+
+<section id="quiz" class="hidden"><div class="top"><button class="back" onclick="home()">← Home</button><span id="count"></span></div><div class="bar"><div id="fill" class="fill"></div></div><div class="card"><div class="top"><span id="cat" class="pill"></span><span id="dif"></span></div><div id="question" class="question"></div><div id="answers" class="answers"></div><div id="explain" class="explain hidden"></div><button id="next" class="primary hidden" style="margin-top:14px" onclick="next()">Next question →</button></div></section>
+
+<section id="results" class="hidden"><div class="card center"><span class="pill">Full time</span><h2>Your score</h2><div id="score" class="score"></div><p id="result" class="muted"></p><button class="primary" onclick="home()">Back to Infinity Football</button><button class="secondary" style="width:100%;margin-top:10px" onclick="start(mode)">Replay</button></div></section>
+</div>
+
+<div id="modal" class="modal hidden"><div class="sheet"><div class="top"><h2>Choose your club</h2><button class="back" onclick="closeClubs()">Close</button></div><p class="muted">Pick a team for My Club.</p><div id="clubgrid" class="clubgrid"></div></div></div>
+
+<script>
+const qs=[
+["Premier League","Beginner","Who won the first Premier League title in 1992–93?",["Manchester United","Blackburn Rovers","Arsenal","Liverpool"],"Manchester United were the inaugural Premier League champions."],
+["Premier League","Fan","In Liverpool's 4–3 win over Newcastle in April 1996, who scored the stoppage-time winner?",["Stan Collymore","Robbie Fowler","Steve McManaman","Ian Rush"],"Stan Collymore scored the late winner at Anfield."],
+["Champions League","Fan","Who scored Manchester United's winning goal in the 1999 Champions League final?",["Ole Gunnar Solskjær","Teddy Sheringham","Ryan Giggs","David Beckham"],"Solskjær scored United's 93rd-minute winner."],
+["World Cup","Beginner","Who did England beat in the 1966 World Cup final?",["West Germany","Brazil","Portugal","Argentina"],"England beat West Germany 4–2 after extra time."],
+["World Cup","Fan","Who scored England's hat-trick against West Germany in the 1966 quarter-final?",["Geoff Hurst","Roger Hunt","Bobby Charlton","Alan Ball"],"Geoff Hurst scored three in the 4–2 win."],
+["FA Cup","Fan","Which club won the 1995 FA Cup final?",["Everton","Chelsea","Arsenal","Aston Villa"],"Everton beat Manchester United 1–0."],
+["FA Cup","Expert","What was the score after extra time in the 2005 FA Cup final?",["0–0","1–1","2–2","1–0"],"Arsenal and Manchester United drew 0–0 before Arsenal won on penalties."],
+["European Cup","Expert","Who managed Liverpool when they won the 1984 European Cup?",["Joe Fagan","Bob Paisley","Kenny Dalglish","Graeme Souness"],"Joe Fagan was manager."],
+["European Cup","Expert","Who scored Aston Villa's winning goal in the 1982 European Cup final?",["Peter Withe","Tony Morley","Gary Shaw","Gordon Cowans"],"Peter Withe scored the only goal."],
+["European Cup","Expert","Which club did Liverpool beat in the 1977 European Cup final?",["Borussia Mönchengladbach","Club Brugge","Real Madrid","Roma"],"Liverpool won 3–1 in Rome."],
+["Champions League","Expert","Which club won the 1994 Champions League final 4–0?",["AC Milan","Barcelona","Ajax","Juventus"],"AC Milan defeated Barcelona 4–0."],
+["Champions League","Fan","Who scored Liverpool's second goal in the 2005 Champions League final comeback?",["Vladimir Smicer","Steven Gerrard","Xabi Alonso","Luis García"],"Smicer made it 3–2 before Alonso equalised."],
+["World Cup","Fan","Who scored the winning goal in the 2014 World Cup final?",["Mario Götze","Thomas Müller","Miroslav Klose","André Schürrle"],"Götze scored in extra time."],
+["Euros","Fan","Which country won Euro 1992 after entering as a late replacement?",["Denmark","Sweden","Germany","Netherlands"],"Denmark replaced Yugoslavia and won."],
+["Euros","Expert","Who scored Denmark's second goal in the Euro 1992 final?",["Kim Vilfort","Brian Laudrup","John Jensen","Flemming Povlsen"],"Kim Vilfort scored Denmark's second."],
+["Premier League","Beginner","Who scored Manchester City's famous 93:20 title-winning goal in 2012?",["Sergio Agüero","Edin Džeko","Mario Balotelli","David Silva"],"Agüero scored in stoppage time."],
+["Premier League","Fan","Who scored all four Arsenal goals in the 4–4 draw at Liverpool in 2009?",["Andrey Arshavin","Robin van Persie","Cesc Fàbregas","Thierry Henry"],"Arshavin scored all four."],
+["English Football History","Expert","Which club did Arsenal beat 2–0 at Anfield in 1989 to win the First Division title?",["Liverpool","Everton","Nottingham Forest","Manchester United"],"Arsenal's 2–0 win secured the title."],
+["European Football","Expert","Who won the first European Cup in 1956?",["Real Madrid","Reims","Benfica","AC Milan"],"Real Madrid beat Reims 4–3."],
+["European Football","Expert","Which competition became the Europa League from 2009–10?",["UEFA Cup","Cup Winners' Cup","Intertoto Cup","European Super Cup"],"The UEFA Cup was rebranded as the Europa League."],
+["Liverpool","Fan","Who scored Liverpool's winning goal in the 2001 UEFA Cup final?",["Delfi Geli (own goal)","Michael Owen","Gary McAllister","Emile Heskey"],"Delfí Geli scored an own goal in extra time."],
+["Liverpool","Expert","Who captained Liverpool in the 1984 European Cup final?",["Graeme Souness","Phil Neal","Alan Hansen","Kenny Dalglish"],"Graeme Souness captained Liverpool."],
+["Liverpool","Expert","Which club did Liverpool beat in the 1981 European Cup final?",["Real Madrid","Bayern Munich","Roma","Borussia Mönchengladbach"],"Liverpool beat Real Madrid 1–0."],
+["Liverpool","Expert","Who scored Liverpool's winner in the 1981 European Cup final?",["Alan Kennedy","Ray Kennedy","Kenny Dalglish","Graeme Souness"],"Alan Kennedy scored the only goal."],
+["Liverpool","Anorak","Which Liverpool goalkeeper started the 1984 European Cup final?",["Bruce Grobbelaar","Ray Clemence","Bob Bolder","Bruce Grobbelaar"],"Bruce Grobbelaar started in goal."],
+["Transfers","Fan","Which club did Cristiano Ronaldo join Manchester United from in 2003?",["Sporting CP","Porto","Benfica","Boavista"],"Ronaldo joined United from Sporting CP."],
+["Transfers","Fan","Which club did Luis Suárez join Liverpool from in January 2011?",["Ajax","PSV","Feyenoord","Nacional"],"Liverpool signed Suárez from Ajax."],
+["Managers","Fan","Who managed Arsenal during the 2003–04 Premier League season?",["Arsène Wenger","George Graham","David O'Leary","Bruce Rioch"],"Wenger led Arsenal's unbeaten league season."],
+["Managers","Expert","Who was Chelsea manager when they won the 2012 Champions League?",["Roberto Di Matteo","André Villas-Boas","Carlo Ancelotti","Rafael Benítez"],"Di Matteo led Chelsea to the trophy."],
+["Managers","Expert","Who managed Manchester City when they won their first Premier League title in 2011–12?",["Roberto Mancini","Pep Guardiola","Manuel Pellegrini","Mark Hughes"],"Roberto Mancini was manager."],
+["Records","Fan","Which player holds the Premier League record for most goals in a 38-game season?",["Erling Haaland","Mohamed Salah","Harry Kane","Alan Shearer"],"Haaland scored 36 in 2022–23."],
+["Records","Expert","Which two players share the record for most Premier League goals in a season when counting 42-game seasons?",["Andy Cole and Alan Shearer","Thierry Henry and Luis Suárez","Salah and Kane","Haaland and Shearer"],"Cole and Shearer each scored 34."],
+["World Cup","Expert","Which nation won the 1954 World Cup final?",["West Germany","Hungary","Brazil","Uruguay"],"West Germany beat Hungary 3–2."],
+["World Cup","Anorak","Who scored the winning goal in the 1954 World Cup final?",["Helmut Rahn","Fritz Walter","Ferenc Puskás","Max Morlock"],"Helmut Rahn scored Germany's winner."],
+["European Cup","Anorak","Which club lost the 1984 European Cup final to Liverpool?",["Roma","Juventus","Bayern Munich","Anderlecht"],"Roma drew 1–1 and lost the shootout."],
+["FA Cup","Expert","Who scored Everton's winning goal in the 1995 FA Cup final?",["Paul Rideout","Duncan Ferguson","Graham Stuart","Anders Limpar"],"Rideout headed Everton's goal."],
+["Connections","Expert","Which player won Premier League titles with both Blackburn Rovers and Manchester United?",["Henning Berg","David Batty","Alan Shearer","Chris Sutton"],"Henning Berg won with Blackburn and later United."],
+["Connections","Anorak","Which player played for Manchester United, Inter Milan and Liverpool?",["Paul Ince","Michael Owen","Robbie Keane","Fernando Morientes"],"Paul Ince played for all three."]
+];
+const clubList=["Liverpool","Manchester United","Manchester City","Arsenal","Chelsea","Everton","Newcastle United","Tottenham Hotspur","Aston Villa","Leeds United","Celtic","Rangers","Real Madrid","Barcelona","Bayern Munich","Juventus","AC Milan","Inter Milan","Borussia Dortmund","Paris Saint-Germain"];
+let mode="quick",club=localStorage.getItem("ifClub")||"Liverpool",quiz=[],pos=0,score=0;
+const $=id=>document.getElementById(id), sh=a=>[...a].sort(()=>Math.random()-.5);
+function pool(){let p=qs;if(mode==="club")p=qs.filter(x=>x[0]===club||["Premier League","Champions League","FA Cup","European Cup"].includes(x[0]));if(mode==="history")p=qs.filter(x=>["World Cup","European Cup","European Football","English Football History","Euros"].includes(x[0]));if(mode==="connections")p=qs.filter(x=>["Connections","Transfers"].includes(x[0]));if(mode==="scorers")p=qs.filter(x=>/scor|goal|winner|final/i.test(x[2]));return p.length?p:qs}
+function start(m){mode=m;let p=sh(pool());quiz=p.slice(0,m==="pub"?20:10);pos=0;score=0;$("home").classList.add("hidden");$("results").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function render(){let x=quiz[pos];$("count").textContent=`${pos+1} / ${quiz.length}`;$("fill").style.width=(pos/quiz.length*100)+"%";$("cat").textContent=x[0];$("dif").textContent=x[1];$("question").textContent=x[2];$("answers").innerHTML="";sh(x[3]).forEach(v=>{let b=document.createElement("button");b.className="ans";b.textContent=v;b.onclick=()=>answer(b,v,x);$("answers").appendChild(b)});$("explain").classList.add("hidden");$("next").classList.add("hidden")}
+function answer(btn,val,x){document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;if(b.textContent===x[3][0])b.classList.add("correct")});if(val===x[3][0])score++;else btn.classList.add("wrong");$("explain").textContent=(val===x[3][0]?"Correct! ":"Not quite. ")+x[4];$("explain").classList.remove("hidden");$("next").classList.remove("hidden")}
+function next(){pos++;pos<quiz.length?render():finish()}
+function finish(){ $("quiz").classList.add("hidden");$("results").classList.remove("hidden");let p=Math.round(score/quiz.length*100);$("score").textContent=`${score}/${quiz.length}`;$("result").textContent=`${p}% — ${p>=90?"Football Anorak territory.":p>=70?"Proper football fan.":p>=50?"Solid effort.":"Time for a rematch."}`}
+function home(){$("quiz").classList.add("hidden");$("results").classList.add("hidden");$("home").classList.remove("hidden")}
+function clubs(){$("modal").classList.remove("hidden");$("clubgrid").innerHTML="";clubList.forEach(c=>{let b=document.createElement("button");b.className="clubbtn";b.textContent=(c===club?"✓ ":"")+c;b.onclick=()=>{club=c;localStorage.setItem("ifClub",c);closeClubs()};$("clubgrid").appendChild(b)})}
+function closeClubs(){$("modal").classList.add("hidden")}
+</script>
+</body></html>
